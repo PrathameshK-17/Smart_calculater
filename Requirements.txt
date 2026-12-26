@@ -1,0 +1,53 @@
+### Basic Docker Commands...
+sudo dnf update
+sudo dnf install docker -y
+sudo systemctl enable --now docker
+sudo usermod -aG docker  ec2-user
+
+
+
+
+### Installing Docker Compose
+sudo curl -L "https://github.com/docker/compose/releases/download/$(curl -s https://api.github.com/repos/docker/compose/releases/latest | grep 'tag_name' | cut -d '"' -f 4)/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+docker-compose --version
+
+
+
+
+### Install Buildx plugin (v0.17.0 or later)
+mkdir -p ~/.docker/cli-plugins/
+sudo curl -L https://github.com/docker/buildx/releases/download/v0.17.0/buildx-v0.17.0.linux-amd64 \
+  -o ~/.docker/cli-plugins/docker-buildx
+sudo chmod +x ~/.docker/cli-plugins/docker-buildx
+sudo docker buildx version
+
+
+
+
+### Docker-Compose Commands
+docker-compose up --build -d
+
+
+
+###  http://localhost:8081
+
+
+============   Kubernetes ===============
+
+
+
+###   Deploy the application to K8s Cluster
+kubectl apply -f backend.yaml
+kubectl apply -f frontend.yaml
+
+
+###   Check the resources:
+kubectl get deployments
+kubectl get pods
+kubectl get services
+
+
+###   Access the frontend using:
+http://<NODE-IP>:30081
+
